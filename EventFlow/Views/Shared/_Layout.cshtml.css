@@ -1,48 +1,113 @@
-﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
-
-a.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
+﻿:root {
+    --primary: #4f56c8;
+    --primary-hover: #4047ad;
+    --navbar: #131d2e;
+    --background: #f5f7fb;
+    --text: #192333;
+    --muted: #697386;
+    --border: #dce1e8;
 }
 
-a {
-  color: #0077cc;
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+main {
+    flex: 1;
+}
+
+.event-navbar {
+    background-color: var(--navbar);
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+    .navbar-brand span {
+        color: #9eafff;
+    }
+
+.nav-link {
+    color: #bdc7da !important;
+}
+
+    .nav-link:hover {
+        color: white !important;
+    }
 
 .btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+    background-color: var(--primary);
+    border-color: var(--primary);
+    border-radius: 7px;
 }
 
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+    .btn-primary:hover {
+        background-color: var(--primary-hover);
+        border-color: var(--primary-hover);
+    }
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
 }
 
-.border-top {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
+.event-card {
+    height: 100%;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+    .event-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+.event-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
 }
 
-button.accept-policy {
-  font-size: 1rem;
-  line-height: inherit;
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
 }
 
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 86, 200, 0.12);
+    }
+
+.form-label {
+    font-weight: 500;
+}
+
+.page-title {
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.page-description {
+    color: var(--muted);
+}
+
+.event-footer {
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
 }

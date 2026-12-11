@@ -1,4 +1,5 @@
 ﻿using Common.Interfaces;
+using Common.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventFlow.Controllers
@@ -13,7 +14,26 @@ namespace EventFlow.Controllers
 
         public IActionResult Index()
         {
-            return View();
+            var events = _repository.GetEvents();
+            return View(events);
+        }
+
+        public IActionResult Create()
+        {
+            var Event = new Event();
+            _repository.CreateEvent(Event);
+            return View(Event);
+        }
+
+        public IActionResult GetEventById(int id)
+        {
+            var eventItem = _repository.GetEventById(id);
+            if (eventItem == null)
+            {
+                return NotFound();
+            }
+
+            return View(eventItem);
         }
     }
 }
