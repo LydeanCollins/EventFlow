@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37827.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presentation", "EventFlow\Presentation.csproj", "{302DE81F-6C47-4FD8-A2AF-8BF30140F115}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{49E92614-F43D-49E3-85D2-280470994DA0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common", "Common\Common.csproj", "{24EDCDAF-E89B-43C5-BB5D-F55ADBD170C6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{302DE81F-6C47-4FD8-A2AF-8BF30140F115}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{302DE81F-6C47-4FD8-A2AF-8BF30140F115}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{302DE81F-6C47-4FD8-A2AF-8BF30140F115}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{302DE81F-6C47-4FD8-A2AF-8BF30140F115}.Release|Any CPU.Build.0 = Release|Any CPU
+		{49E92614-F43D-49E3-85D2-280470994DA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49E92614-F43D-49E3-85D2-280470994DA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49E92614-F43D-49E3-85D2-280470994DA0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49E92614-F43D-49E3-85D2-280470994DA0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{24EDCDAF-E89B-43C5-BB5D-F55ADBD170C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{24EDCDAF-E89B-43C5-BB5D-F55ADBD170C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{24EDCDAF-E89B-43C5-BB5D-F55ADBD170C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{24EDCDAF-E89B-43C5-BB5D-F55ADBD170C6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BB2A89B4-30FB-4794-A7DA-703513D47370}
+	EndGlobalSection
+EndGlobal
