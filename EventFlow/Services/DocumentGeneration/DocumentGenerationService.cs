@@ -21,7 +21,7 @@ namespace Presentation.Services.DocumentGeneration
             return _documentStorage.SaveDocument(pdfBytes, fileName);
         }
 
-        public byte[] GenerateDocument(Event eventItem, string documentType, [FromServices] DocumentGenerationService documentService, string? layout = null)
+        public byte[] GenerateDocument(Event eventItem, string documentType, string? layout = null)
         {
             var generator = _documentFactory.CreateGenerator(documentType);
             if (documentType.ToLower() == "poster")

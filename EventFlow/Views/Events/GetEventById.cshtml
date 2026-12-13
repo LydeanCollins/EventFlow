@@ -113,77 +113,205 @@
 
 </div>
 
+
 <div class="card p-4 mb-4">
 
-    <h3>Event documents</h3>
+    <h3 class="fw-semibold">Event documents</h3>
 
-    <p class="text-muted">
-        Generate promotional posters and event programmes.
+    <p class="text-muted mb-4">
+        Generate and access promotional materials for this event.
     </p>
 
-    <p class="text-muted mb-0">
-        Document generation is not yet available.
-    </p>
+    <div class="row g-3">
 
-         <h5 class="fw-semibold">Event poster</h5>
+        <!-- Event Poster -->
+        <div class="col-md-6">
 
-    <p class="text-muted">
-        Choose a layout for your promotional poster.
-    </p>
+            <div class="border rounded-3 p-4 h-100">
 
-    <form asp-controller="Events"
-          asp-action="GenerateDocument"
-          method="post">
+                <h5 class="fw-semibold text-primary">
+                    Event Poster
+                </h5>
 
-        <input type="hidden" name="eventId" value="@Model.Id" />
+                <p class="text-muted">
+                    Create a promotional poster using your
+                    preferred layout.
+                </p>
 
-        <input type="hidden" name="documentType" value="poster" />
+                <form asp-controller="Events"
+                      asp-action="GenerateDocument"
+                      method="post">
 
-        <div class="mb-3">
+                    <input type="hidden"
+                           name="eventId"
+                           value="@Model.Id" />
 
-            <label class="form-label">Poster layout</label>
+                    <input type="hidden"
+                           name="documentType"
+                           value="poster" />
 
-            <select name="layout" class="form-select">
+                    <div class="mb-3">
 
-                <option value="minimal">Minimal</option>
+                        <label class="form-label fw-semibold">
+                            Poster layout
+                        </label>
 
-                <option value="professional">Professional</option>
+                        <select name="layout" class="form-select">
 
-                <option value="conference">Conference</option>
+                            <option value="minimal">
+                                Minimal
+                            </option>
 
-            </select>
+                            <option value="professional">
+                                Professional
+                            </option>
+
+                            <option value="conference">
+                                Conference
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Generate Poster
+
+                    </button>
+
+                </form>
+
+            </div>
 
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            Generate Poster
-        </button>
+        <div class="col-md-6">
 
-        </form>
-    </p>
+            <div class="border rounded-3 p-4 h-100 d-flex flex-column">
+
+                <h5 class="fw-semibold text-primary">
+                    Event Programme
+                </h5>
+
+                <p class="text-muted">
+                    Generate a detailed programme containing
+                    event information and scheduled sessions.
+                </p>
+
+                <form asp-controller="Events"
+                      asp-action="GenerateDocument"
+                      method="post"
+                      class="mt-auto">
+
+                    <input type="hidden"
+                           name="eventId"
+                           value="@Model.Id" />
+
+                    <input type="hidden"
+                           name="documentType"
+                           value="programme" />
+
+                    <button type="submit"
+                            class="btn btn-outline-primary w-100">
+
+                        Generate Programme
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
 
     <hr class="my-4" />
 
-    <h5 class="fw-semibold">Event programme</h5>
+    <h5 class="fw-semibold">
+        Published documents
+    </h5>
 
     <p class="text-muted">
-        Generate a programme containing the event information
-        and its scheduled sessions.
+        Access previously generated documents stored on the server.
     </p>
 
-    <form asp-controller="Events"
-          asp-action="GenerateDocument"
-          method="post">
+    <div class="d-flex flex-column gap-3">
 
-        <input type="hidden" name="eventId" value="@Model.Id" />
+        @if (ViewBag.PosterExists == true)
+        {
+            <div class="border rounded-3 p-3 d-flex
+                            justify-content-between align-items-center">
 
-        <input type="hidden" name="documentType" value="programme" />
+                <div>
+                    <h6 class="fw-semibold mb-1">
+                        Event Poster
+                    </h6>
 
-        <button type="submit" class="btn btn-primary">
-            Generate Programme
-        </button>
+                    <small class="text-muted">
+                        Published PDF document
+                    </small>
+                </div>
 
-    </form>
+                <a href="@Url.Content($"~/documents/{Model.Id}-poster.pdf")"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline-primary btn-sm">
+
+                    View PDF
+
+                </a>
+
+            </div>
+        }
+
+        @if (ViewBag.ProgrammeExists == true)
+        {
+            <div class="border rounded-3 p-3 d-flex
+                            justify-content-between align-items-center">
+
+                <div>
+                    <h6 class="fw-semibold mb-1">
+                        Event Programme
+                    </h6>
+
+                    <small class="text-muted">
+                        Published PDF document
+                    </small>
+                </div>
+
+                <a href="@Url.Content($"~/documents/{Model.Id}-programme.pdf")"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline-primary btn-sm">
+
+                    View PDF
+
+                </a>
+
+            </div>
+        }
+
+        @if (ViewBag.PosterExists != true &&
+                ViewBag.ProgrammeExists != true)
+        {
+            <div class="bg-light rounded-3 p-4 text-center">
+
+                <h6 class="text-muted">
+                    No published documents
+                </h6>
+
+                <small class="text-muted">
+                    Published posters and programmes will appear here.
+                </small>
+
+            </div>
+        }
+
+    </div>
 
 </div>
+
 

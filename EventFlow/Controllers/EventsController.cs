@@ -8,9 +8,11 @@ namespace EventFlow.Controllers
     public class EventsController : Controller
     {
         private readonly IEventRepository _repository;
-        public EventsController(IEventRepository repository)
+        private readonly IWebHostEnvironment _environment;
+        public EventsController(IEventRepository repository, IWebHostEnvironment environment)
         {
             _repository = repository;
+            _environment = environment;
         }
 
         public IActionResult Index()
@@ -46,6 +48,13 @@ namespace EventFlow.Controllers
                 return NotFound();
             }
 
+            string directory = Path.Combine(_environment.WebRootPath, "documents");
+
+            ViewBag.PosterExists = System.IO.File.Exists(
+                Path.Combine(directory, $"{id}-poster.pdf"));
+
+            ViewBag.ProgrammeExists = System.IO.File.Exists(
+                Path.Combine(directory, $"{id}-programme.pdf"));
             return View(eventItem);
         }
 
@@ -60,7 +69,7 @@ namespace EventFlow.Controllers
             }
 
             byte[] pdfBytes = documentService.GenerateDocument(
-                eventItem, documentType, documentService, layout);
+                eventItem, documentType, layout);
 
             string fileName = $"{eventItem.Id}-{documentType}.pdf";
             string result = documentService.SaveDocument(pdfBytes, fileName);
