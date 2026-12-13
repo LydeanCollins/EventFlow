@@ -1,0 +1,189 @@
+﻿@model Common.Models.Event
+
+@{
+    ViewData["Title"] = Model.Title;
+}       
+
+<a asp-controller="Events"
+   asp-action="Index"
+   class="btn btn-outline-primary mb-4">
+    Back to Events
+</a>
+
+<div class="card mb-4">
+
+    @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+    {
+        <img src="@Model.ImagePath"
+             class="event-details-image"
+             alt="@Model.Title" />
+    }
+
+    <div class="card-body p-4">
+
+        <small class="text-primary fw-bold">
+            @Model.Category
+        </small>
+
+        <h1 class="page-title mt-2">
+            @Model.Title
+        </h1>
+
+        <p class="text-muted">
+            @Model.Description
+        </p>
+
+        <hr />
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <strong>Date</strong>
+
+                <p class="text-muted">
+                    @Model.Date.ToString("dd MMMM yyyy, HH:mm")
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Venue</strong>
+
+                <p class="text-muted">
+                    @Model.Venue
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Organiser</strong>
+
+                <p class="text-muted">
+                    @Model.Organiser
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <strong>Capacity</strong>
+
+                <p class="text-muted">
+                    @Model.Capacity attendees
+                </p>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <small class="text-muted">
+            Ticket price
+        </small>
+
+        <h2 class="fw-bold">
+            €@Model.TicketPrice.ToString("F2")
+        </h2>
+
+    </div>
+
+</div>
+
+<div class="card p-4 mb-4">
+
+    <h3>Event sessions</h3>
+
+    <p class="text-muted">
+        View and manage the sessions associated with this event.
+    </p>
+
+    <div class="d-flex gap-2">
+
+        <a asp-controller="Sessions"
+           asp-action="Index"
+           asp-route-eventId="@Model.Id"
+           class="btn btn-primary">
+            View Sessions
+        </a>
+
+        <a asp-controller="Sessions"
+           asp-action="Add"
+           asp-route-eventId="@Model.Id"
+           class="btn btn-outline-primary">
+            + Add Session
+        </a>
+
+    </div>
+
+</div>
+
+<div class="card p-4 mb-4">
+
+    <h3>Event documents</h3>
+
+    <p class="text-muted">
+        Generate promotional posters and event programmes.
+    </p>
+
+    <p class="text-muted mb-0">
+        Document generation is not yet available.
+    </p>
+
+         <h5 class="fw-semibold">Event poster</h5>
+
+    <p class="text-muted">
+        Choose a layout for your promotional poster.
+    </p>
+
+    <form asp-controller="Events"
+          asp-action="GenerateDocument"
+          method="post">
+
+        <input type="hidden" name="eventId" value="@Model.Id" />
+
+        <input type="hidden" name="documentType" value="poster" />
+
+        <div class="mb-3">
+
+            <label class="form-label">Poster layout</label>
+
+            <select name="layout" class="form-select">
+
+                <option value="minimal">Minimal</option>
+
+                <option value="professional">Professional</option>
+
+                <option value="conference">Conference</option>
+
+            </select>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Generate Poster
+        </button>
+
+        </form>
+    </p>
+
+    <hr class="my-4" />
+
+    <h5 class="fw-semibold">Event programme</h5>
+
+    <p class="text-muted">
+        Generate a programme containing the event information
+        and its scheduled sessions.
+    </p>
+
+    <form asp-controller="Events"
+          asp-action="GenerateDocument"
+          method="post">
+
+        <input type="hidden" name="eventId" value="@Model.Id" />
+
+        <input type="hidden" name="documentType" value="programme" />
+
+        <button type="submit" class="btn btn-primary">
+            Generate Programme
+        </button>
+
+    </form>
+
+</div>
+

@@ -21,24 +21,24 @@
             <div class="container">
 
                 <a class="navbar-brand"
-                   asp-controller="Events"
+                   asp-controller="Home"
                    asp-action="Index">
                     Event<span>Flow</span>
                 </a>
 
-                <div class="navbar-nav me-auto">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        Home
+                    </a>
+
                     <a class="nav-link"
                        asp-controller="Events"
                        asp-action="Index">
                         Events
                     </a>
                 </div>
-
-                <a class="btn btn-primary"
-                   asp-controller="Events"
-                   asp-action="Create">
-                    + Create Event
-                </a>
 
             </div>
         </nav>
@@ -51,7 +51,7 @@
     <footer class="event-footer">
         <div class="container">
             &copy; 2026 EventFlow
-            | Event Management Platform
+            | Event Management Platform 
         </div>
     </footer>
 

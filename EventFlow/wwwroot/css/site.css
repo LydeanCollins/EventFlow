@@ -1,3 +1,11 @@
+:root {
+    --primary: #4f56c8;
+    --primary-hover: #4047ad;
+    --navy: #131d2e;
+    --light-purple: #9eafff;
+    --muted: #bdc7da;
+}
+
 html {
   font-size: 14px;
 }
@@ -18,5 +26,104 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.event-placeholder {
+    height: 190px;
+    background: linear-gradient(135deg, #131d2e, #4f56c8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.event-details-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.event-card .card-body {
+    padding: 24px;
+}
+
+    .event-card .card-body > p.text-muted {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+    .btn-outline-primary:hover {
+        color: white;
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.field-validation-error {
+    font-size: 13px;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+.event-navbar {
+    background-color: #131d2e;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+    .navbar-brand span {
+        color: #9eafff;
+    }
+
+.event-navbar .nav-link {
+    color: #bdc7da !important;
+    font-weight: 500;
+}
+
+    .event-navbar .nav-link:hover {
+        color: #ffffff !important;
+    }
+
+.btn-primary {
+    background-color: #4f56c8;
+    border-color: #4f56c8;
+}
+
+    .btn-primary:hover {
+        background-color: #4047ad;
+        border-color: #4047ad;
+    }
+
+.event-footer {
+    background-color: #131d2e;
+    color: #bdc7da;
+    padding: 22px 0;
+    text-align: center;
+    font-size: 14px;
+    margin-top: auto;
 }

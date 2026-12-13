@@ -1,0 +1,193 @@
+﻿@model Common.Models.Event
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<h1 class="page-title">Create an event</h1>
+
+<p class="page-description">
+    Enter the information for your new event.
+</p>
+
+<div class="card p-4">
+
+    <form asp-controller="Events"
+          asp-action="Create"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <h4>General information</h4>
+
+        <hr />
+
+        <div class="mb-3">
+
+            <label asp-for="Title" class="form-label">
+                Event title
+            </label>
+
+            <input asp-for="Title"
+                   class="form-control"
+                   placeholder="Enter event title" />
+
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="Description"
+                   class="form-label"></label>
+
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="5"
+                      placeholder="Describe your event...">
+            </textarea>
+
+            <span asp-validation-for="Description"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Date" class="form-label">
+                    Event date
+                </label>
+
+                <input asp-for="Date"
+                       type="datetime-local"
+                       class="form-control" />
+
+                <span asp-validation-for="Date"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Venue"
+                       class="form-label"></label>
+
+                <input asp-for="Venue"
+                       class="form-control"
+                       placeholder="Enter venue" />
+
+                <span asp-validation-for="Venue"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Category"
+                       class="form-label"></label>
+
+                <input asp-for="Category"
+                       class="form-control"
+                       placeholder="e.g. Technology" />
+
+                <span asp-validation-for="Category"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Organiser"
+                       class="form-label"></label>
+
+                <input asp-for="Organiser"
+                       class="form-control"
+                       placeholder="Enter organiser" />
+
+                <span asp-validation-for="Organiser"
+                      class="text-danger"></span>
+
+            </div>
+
+        </div>
+
+        <h4 class="mt-4">Ticket information</h4>
+
+        <hr />
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="TicketPrice"
+                       class="form-label">
+                    Ticket price (€)
+                </label>
+
+                <input asp-for="TicketPrice"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       class="form-control" />
+
+                <span asp-validation-for="TicketPrice"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label asp-for="Capacity"
+                       class="form-label"></label>
+
+                <input asp-for="Capacity"
+                       type="number"
+                       min="1"
+                       class="form-control" />
+
+                <span asp-validation-for="Capacity"
+                      class="text-danger"></span>
+
+            </div>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label asp-for="ImagePath"
+                   class="form-label">
+                Image URL (Optional)
+            </label>
+
+            <input asp-for="ImagePath"
+                   class="form-control"
+                   placeholder="https://example.com/image.jpg" />
+
+            <span asp-validation-for="ImagePath"
+                  class="text-danger"></span>
+
+        </div>
+
+        <hr />
+
+        <button type="submit"
+                class="btn btn-primary">
+            Create Event
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-danger">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

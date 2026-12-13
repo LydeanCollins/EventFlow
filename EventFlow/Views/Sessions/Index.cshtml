@@ -1,0 +1,86 @@
+﻿@model IEnumerable<Common.Models.Session>
+
+@{
+    ViewData["Title"] = "Event Sessions";
+}
+
+<h1 class="page-title">Event sessions</h1>
+
+<p class="page-description">
+    Browse the scheduled sessions for this event.
+</p>
+
+@if (!Model.Any())
+{
+    <div class="card p-5 text-center">
+        <h4>No sessions available</h4>
+
+        <p class="text-muted">
+            This event does not have any scheduled sessions.
+        </p>
+    </div>
+}
+else
+{
+    <div class="card">
+
+        <div class="table-responsive">
+
+            <table class="table session-table">
+
+                <thead>
+                    <tr>
+                        <th>Session</th>
+                        <th>Speaker</th>
+                        <th>Start time</th>
+                        <th>End time</th>
+                        <th>Room</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var session in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">
+                                @session.Title
+                            </td>
+
+                            <td>@session.Speaker</td>
+
+                            <td>
+                                @session.StartTime.ToString("dd MMM, HH:mm")
+                            </td>
+
+                            <td>
+                                @session.EndTime.ToString("dd MMM, HH:mm")
+                            </td>
+
+                            <td>
+                                @session.Room
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+}
+
+<a asp-controller="Events"
+   asp-action="Index"
+   class="btn btn-primary mt-4">
+    Back to Events
+</a>
+
+<a asp-controller="Sessions"
+   asp-action="Add"
+   asp-route-eventId="@ViewBag.EventId"
+   class="btn btn-outline-primary mt-4">
+    + Add Session
+</a>
